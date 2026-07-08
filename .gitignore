@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+.claude/
+
+# The admin app lives in a SEPARATE repo (ncpl-hrudai/Autofiller). It's
+# kept here as a sibling folder during local development so both apps
+# can be edited side-by-side, but it must never get committed into the
+# extension repo.
+Auto-filler-admin-main/
+
+# Stray questions.json placed at the root by mistake — the bundled
+# offline fallback for admin questions lives at public/questions.json,
+# not here.
+/questions.json

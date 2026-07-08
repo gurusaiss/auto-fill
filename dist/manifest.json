@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "FillR — Privacy-First Job Form Filler",
+  "version": "1.1.0",
+  "description": "Auto-fills job applications across any site. Your data never leaves your device — no servers, no tracking, no data leaks.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "FillR — Auto-Fill Job Forms"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/index.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["questions.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
